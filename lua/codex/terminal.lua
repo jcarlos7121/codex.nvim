@@ -48,6 +48,11 @@ local function create_split()
 end
 
 function M.open()
+  if not config then
+    vim.notify("[codex.nvim] terminal.setup() must be called first.", vim.log.levels.ERROR)
+    return
+  end
+
   if is_win_valid() then
     vim.api.nvim_set_current_win(state.winid)
     return
@@ -65,6 +70,11 @@ function M.open()
   local terminal_cmd = config.terminal_cmd
   state.jobid = vim.fn.termopen(terminal_cmd, {
     on_exit = function(_, exit_code, _)
+      if exit_code ~= 0 then
+        vim.schedule(function()
+          vim.notify("[codex.nvim] Codex exited with code " .. exit_code, vim.log.levels.WARN)
+        end)
+      end
       if config.auto_close and is_buf_valid() then
         vim.schedule(function()
           if is_win_valid() then
