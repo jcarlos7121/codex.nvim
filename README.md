@@ -13,7 +13,7 @@ A lightweight Neovim plugin that opens [OpenAI Codex CLI](https://github.com/ope
 
 ```lua
 {
-  "juanhinojo/codex.nvim",
+  "jcarlos7121/codex.nvim",
   config = function()
     require("codex").setup()
   end,
