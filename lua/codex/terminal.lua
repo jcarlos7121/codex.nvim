@@ -67,6 +67,7 @@ function M.open()
   end
 
   local win = create_split()
+  vim.cmd("enew")
   local terminal_cmd = config.terminal_cmd
   state.jobid = vim.fn.termopen(terminal_cmd, {
     on_exit = function(_, exit_code, _)
