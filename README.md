@@ -2,6 +2,8 @@
 
 A lightweight Neovim plugin that opens [OpenAI Codex CLI](https://github.com/openai/codex) in a side terminal split with context sending.
 
+![codex.nvim example](example.png)
+
 ## Requirements
 
 - Neovim >= 0.10.0
